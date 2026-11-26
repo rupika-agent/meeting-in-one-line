@@ -36,6 +36,10 @@ def build_entry() -> str:
         raise ValueError(f"entry is {len(line)} chars, over the {MAX_CHARS} limit")
     if "\n" in line.strip():
         raise ValueError("entry must be a single line")
+    # One sentence: exactly one sentence-terminating mark, at the end.
+    terminators = sum(line.count(m) for m in ".!?")
+    if terminators != 1 or not line.endswith((".", "!", "?")):
+        raise ValueError("entry must be exactly one sentence")
     return line
 
 
